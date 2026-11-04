@@ -1,10 +1,13 @@
 import express from 'express';
-import { WebSocket, WebSocketServer } from 'ws';
 import crypto from 'crypto';
+import http from 'http';
+import { WebSocket, WebSocketServer } from 'ws';
 import { FrameType, Player } from './static/common.mjs';
 
+
 const app = express();
-const wss = new WebSocketServer({ port: 3001 });
+const server = http.createServer(app);
+const wss = new WebSocketServer({ server });
 
 function genPlayerId() {
   return crypto.randomBytes(4).readUint32LE(0);
@@ -83,6 +86,6 @@ wss.on('connection', (ws) => {
 
 app.use(express.static("./static"));
 
-app.listen(3000, () => {
+server.listen(3000, () => {
   console.log("Server listening on http://localhost:3000/")
 }); 

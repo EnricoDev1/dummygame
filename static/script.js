@@ -74,7 +74,7 @@ function updateScreen({x, y}) {
   setTimeout(() => updateScreen({x, y}), 1000 / FPS);
 }
 
-const ws = new WebSocket("ws://localhost:3001/");
+const ws = new WebSocket(`wss://${location.host}/`);
 ws.binaryType = "arraybuffer";
 
 ws.addEventListener('open', (e) => {
